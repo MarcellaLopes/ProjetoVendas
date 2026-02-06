@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4">Sistema de Vendas</h1>
+    <hr />
+</div>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="d-grid gap-2">
+            <a asp-controller="Clientes" asp-action="Index" class="btn btn-outline-primary text-start">
+                <i class="bi bi-people"></i> Ver Clientes
+            </a>
+            <a asp-controller="Vendas" asp-action="Index" class="btn btn-outline-primary text-start">
+                <i class="bi bi-list-check"></i> Ver Histórico de Vendas
+            </a>
+            <a asp-controller="Vendas" asp-action="Create" class="btn btn-outline-primary text-start">
+                <i class="bi bi-plus-lg"></i> Lançar Nova Venda
+            </a>
+            <a asp-controller="Relatorios" asp-action="Index" class="btn btn-success text-start">
+                <i class="bi bi-file-earmark-excel"></i> Gerar Relatório Analítico (Excel)
+            </a>
+        </div>
+
+        
+    </div>
+</div>

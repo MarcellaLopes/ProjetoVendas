@@ -1,0 +1,57 @@
+﻿@model List<ApVendas.Models.Venda>
+
+<h2>Lista de Vendas</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">Nova Venda</a>
+
+
+@if (Model == null || !Model.Any())
+{
+    <p>Nenhuma venda cadastrada ainda.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Valor</th>
+                <th>Data</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var venda in Model)
+            {
+                <tr>
+                    <td>@(venda.Cliente != null ? venda.Cliente.Nome : "Sem cliente")</td>
+                    <td>@venda.Valor.ToString("C")</td>
+                    <td>@venda.DataVenda.ToShortDateString()</td>
+                    <td>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-dark btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-gear"></i> Opções
+                            </button>
+                            <ul class="dropdown-menu shadow">
+                                <li>
+                                    <a class="dropdown-item text-primary" asp-action="Edit" asp-route-id="@venda.Id">
+                                        <i class="bi bi-pencil-square"></i> Editar
+                                    </a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@venda.Id">
+                                        <i class="bi bi-trash"></i> Excluir
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+

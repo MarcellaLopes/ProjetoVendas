@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Relatório de Vendas";
+}
+
+<h2>Relatório de Vendas</h2>
+
+<form asp-action="ExportarExcel" method="post">
+    <div class="mb-3">
+        <label class="form-label">Cliente</label>
+        <select name="clienteId" class="form-control" asp-items="ViewBag.Clientes">
+            <option value="">Todos</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Data De</label>
+        <input type="date" name="dataDe" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Data Até</label>
+        <input type="date" name="dataAte" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Exportar Excel
+    </button>
+</form>
